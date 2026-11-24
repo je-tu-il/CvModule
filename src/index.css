@@ -1111,3 +1111,18 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
 }
+
+.dashboard-header { gap: .75rem; flex-wrap: wrap; }
+.dashboard-header-right { flex-wrap: wrap; }
+.dashboard-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.dashboard-title { letter-spacing: -.035em; }
+.dashboard-page .cv-card { cursor: default; align-items: start; }
+.cv-card-info { min-width: 0; }
+.cv-card-name { overflow-wrap: anywhere; }
+.cv-card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem; margin-top: .75rem; }
+.cv-card-actions .dashboard-btn { min-height: 42px; }
+.dashboard-page :where(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 520px) {
+  .dashboard-page .dashboard-header { padding-inline: 1rem; }
+  .dashboard-page .dashboard-grid { padding-inline: 1rem; }
+}

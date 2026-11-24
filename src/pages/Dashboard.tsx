@@ -53,13 +53,11 @@ export default function Dashboard() {
       .catch(() => setPreviewCv(null));
   }, [selectedPreview, directoryHandle]);
 
-  // Single click → preview
   const handleClick = (filename: string) => {
     setSelectedPreview(selectedPreview === filename ? null : filename);
   };
 
-  // Double click → editor
-  const handleDoubleClick = (filename: string) => {
+  const openEditor = (filename: string) => {
     navigate(`/editor/${encodeURIComponent(filename)}`);
   };
 
@@ -107,8 +105,6 @@ export default function Dashboard() {
             <div
               key={entry.name}
               className={`cv-card ${selectedPreview === entry.name ? 'cv-card--selected' : ''}`}
-              onClick={() => handleClick(entry.name)}
-              onDoubleClick={() => handleDoubleClick(entry.name)}
             >
               <div className="cv-card-icon">
                 <svg viewBox="0 0 40 48" fill="none" className="w-10 h-12">
@@ -121,7 +117,19 @@ export default function Dashboard() {
               </div>
               <div className="cv-card-info">
                 <h3 className="cv-card-name">{entry.name.replace('.json', '')}</h3>
-                <p className="cv-card-hint">Clic = Aperçu · Double-clic = Éditer</p>
+                <div className="cv-card-actions">
+                  <button
+                    type="button"
+                    className="dashboard-btn dashboard-btn--refresh"
+                    aria-pressed={selectedPreview === entry.name}
+                    onClick={() => handleClick(entry.name)}
+                  >
+                    Aperçu
+                  </button>
+                  <button type="button" className="dashboard-btn dashboard-btn--change" onClick={() => openEditor(entry.name)}>
+                    Modifier
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -133,7 +141,7 @@ export default function Dashboard() {
         cv={previewCv}
         filename={selectedPreview}
         onClose={() => setSelectedPreview(null)}
-        onOpenEditor={(name) => navigate(`/editor/${encodeURIComponent(name)}`)}
+        onOpenEditor={openEditor}
       />
     </div>
   );
