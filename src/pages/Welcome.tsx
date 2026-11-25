@@ -46,6 +46,8 @@ export default function Welcome() {
         <div className="welcome-icon">
           <svg
             viewBox="0 0 48 48"
+            width="64"
+            height="64"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             className="w-16 h-16"
